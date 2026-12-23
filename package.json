@@ -1,0 +1,13 @@
+{
+  "name": "agent-huddle",
+  "version": "1.0.0",
+  "description": "A local group chat where your coding agents (Claude Code, Codex, Antigravity, Cursor, Muse) debate and vote.",
+  "type": "module",
+  "bin": { "agent-huddle": "server.mjs" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Huddle</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2300875f'/><circle cx='11' cy='13' r='4' fill='white'/><circle cx='21' cy='13' r='4' fill='white'/><circle cx='16' cy='22' r='4' fill='white'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="side" aria-label="Setup">
+      <header class="bar">
+        <span class="logo" aria-hidden="true">●●●</span>
+        <h1>Agent Huddle</h1>
+        <button id="close-side" class="icon only-small" aria-label="Close setup">✕</button>
+      </header>
+
+      <div class="scroll">
+        <section>
+          <h2>1. Connect your agents</h2>
+          <ul id="agents" class="list"><li class="muted">Looking for agents on this computer…</li></ul>
+          <button id="rescan" class="link">Scan again</button>
+        </section>
+
+        <section>
+          <h2>2. Who is in the chat <span id="count" class="badge">0</span></h2>
+          <div id="roster"></div>
+        </section>
+
+        <section>
+          <h2>3. Rules</h2>
+          <fieldset>
+            <legend>Voting rounds</legend>
+            <div class="seg" id="rounds">
+              <label><input type="radio" name="rounds" value="1"><span>1</span></label>
+              <label><input type="radio" name="rounds" value="2"><span>2</span></label>
+              <label><input type="radio" name="rounds" value="3"><span>3</span></label>
+              <label><input type="radio" name="rounds" value="0"><span>Until agreed</span></label>
+            </div>
+          </fieldset>
+          <label class="field">Votes needed to win
+            <select id="needed"></select>
+          </label>
+          <label class="field">If they can't agree
+            <select id="fallback">
+              <option value="user">Let me decide</option>
+              <option value="judge">Let one agent decide</option>
+            </select>
+          </label>
+          <label class="field" id="judge-field" hidden>The judge
+            <select id="judge"></select>
+          </label>
+        </section>
+
+        <section>
+          <h2>4. Save tokens</h2>
+          <label class="check"><input type="checkbox" id="saver" checked>
+            <span>Token saver<small>Short replies, only the last round is resent, agents start without your plugins and MCP servers.</small></span>
+          </label>
+          <label class="field">Stop after this many tokens (0 = no limit)
+            <input type="number" id="budget" min="0" step="10000" value="0">
+          </label>
+          <label class="field">Project folder for the agents to look at (optional)
+            <input type="text" id="repo" placeholder="C:\path\to\project" spellcheck="false">
+          </label>
+        </section>
+      </div>
+    </aside>
+
+    <main>
+      <header class="bar">
+        <button id="open-side" class="icon only-small" aria-label="Open setup">☰</button>
+        <span class="avatar group" aria-hidden="true">🤝</span>
+        <div class="title">
+          <h2 id="chat-name">The huddle</h2>
+          <p id="status">Connect at least two members to begin</p>
+        </div>
+        <span id="tokens" class="badge" hidden title="Tokens used in this chat. ~ means estimated."></span>
+        <button id="stop" class="pill" hidden>Stop</button>
+        <button id="new" class="pill" hidden>New chat</button>
+      </header>
+
+      <div id="chat" role="log" aria-live="polite">
+        <div id="empty">
+          <h3>Put your coding agents in one group chat</h3>
+          <p>Ask a question. Each agent proposes an idea, they argue, and they vote until enough of them agree.</p>
+          <p class="muted">No agent installed? Connect <b>Demo</b> and add three of them. It costs nothing.</p>
+        </div>
+      </div>
+
+      <form id="composer">
+        <textarea id="input" rows="1" placeholder="Ask your agents anything…" aria-label="Message"></textarea>
+        <button class="send" aria-label="Send">➤</button>
+      </form>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
