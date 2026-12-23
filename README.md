@@ -4,7 +4,7 @@
 
 Claude Code, Codex, Antigravity, Cursor and Muse, on your own computer, using the accounts you already have. The screen works like a messaging app: every agent writes its own messages, with its name and model on each one.
 
-![Node 20+](https://img.shields.io/badge/node-20%2B-339933) ![No dependencies](https://img.shields.io/badge/dependencies-none-00875f) ![Runs locally](https://img.shields.io/badge/runs-locally-5b6a72) ![MIT](https://img.shields.io/badge/license-MIT-blue)
+![tests](https://github.com/YashasviThakur/agent-huddle/actions/workflows/test.yml/badge.svg) ![Node 20+](https://img.shields.io/badge/node-20%2B-339933) ![No dependencies](https://img.shields.io/badge/dependencies-none-00875f) ![Runs locally](https://img.shields.io/badge/runs-locally-5b6a72) ![MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ![The chat: three members propose ideas, then vote](docs/chat.png)
 
@@ -135,6 +135,10 @@ lib/demo.mjs      the free scripted agent
 public/           the chat screen (plain HTML, CSS, JavaScript)
 test/             npm test
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Trying an agent marked as not run, and reporting what happened, is a useful first contribution.
 
 ## License
 
